@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nguyễn Thị Ngọc Quyên | Ước mơ Bác sĩ 💖</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Quicksand & Be Vietnam Pro -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+    <!-- Tone.js for cute cat sound effect -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.min.js"></script>
+
+    <style>
+        /* Custom Fonts & Cute Pastel Base */
+        body {
+            font-family: 'Quicksand', 'Be Vietnam Pro', sans-serif;
+            overflow-x: hidden;
+            background: linear-gradient(135deg, #fff8fa 0%, #ffe8f0 32%, #f1e5ff 68%, #e4fbf2 100%);
+            min-height: 100vh;
+            color: #4a3548;
+        }
+
+        /* Animated ECG Heartbeat Line in Cute Pink Pastel */
+        .ecg-container {
+            position: fixed;
+            top: 22%;
+            left: 0;
+            width: 100%;
+            height: 120px;
+            z-index: 0;
+            pointer-events: none;
+            opacity: 0.35;
+        }
+
+        .ecg-path {
+            stroke-dasharray: 1200;
+            stroke-dashoffset: 1200;
+            animation: ecg-draw 5s linear infinite;
+        }
+
+        @keyframes ecg-draw {
+            0% {
+                stroke-dashoffset: 1200;
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            85% {
+                opacity: 1;
+            }
+            100% {
+                stroke-dashoffset: 0;
+                opacity: 0;
+            }
+        }
+
+        /* Floating Background Particles */
+        .floating-bg-item {
+            position: fixed;
+            pointer-events: none;
+            z-index: 0;
+            animation: floatUpDown var(--duration, 8s) ease-in-out infinite;
+            animation-delay: var(--delay, 0s);
+            opacity: 0.42;
+        }
+
+        @keyframes floatUpDown {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-22px) rotate(12deg);
+            }
+        }
+
+        /* Rotating Glowing Pastel Avatar Ring (Pink - Purple - Cream Yellow - Mint) */
+        .avatar-ring-wrapper {
+            position: relative;
+            padding: 8px;
+            border-radius: 9999px;
+            background: linear-gradient(45deg, #ff85a2, #e0c3fc, #fff3b0, #b8f2e6, #ffb7c5, #ff85a2);
+            background-size: 300% 300%;
+            animation: gradientSpin 6s ease infinite;
+            box-shadow: 0 0 38px rgba(255, 133, 162, 0.48), 0 0 75px rgba(224, 195, 252, 0.42);
+        }
+
+        .avatar-ring-dashed {
+            position: absolute;
+            inset: -12px;
+            border-radius: 9999px;
+            border: 3px dashed rgba(255, 133, 162, 0.55);
+            animation: slowSpin 18s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes gradientSpin {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes slowSpin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* Radial Glow behind Hero */
+        .hero-radial-glow {
+            position: absolute;
+            width: 360px;
+            height: 360px;
+            border-radius: 9999px;
+            background: radial-gradient(circle, rgba(255, 183, 197, 0.55) 0%, rgba(224, 195, 252, 0.35) 45%, rgba(255, 248, 250, 0) 75%);
+            z-index: -1;
+            animation: pulseGlow 4s ease-in-out infinite;
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { transform: scale(1); opacity: 0.85; }
+            50% { transform: scale(1.12); opacity: 1; }
+        }
+
+        /* Typing Cursor */
+        .typing-cursor::after {
+            content: '|';
+            animation: blink 0.8s infinite;
+            color: #ff6b95;
+            margin-left: 2px;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        /* Pastel Glassmorphism Card */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.86);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 2px solid rgba(255, 224, 233, 0.95);
+            box-shadow: 0 18px 42px -14px rgba(255, 133, 162, 0.22), 0 0 0 1px rgba(224, 195, 252, 0.25);
+        }
+
+        /* Interactive Tab Buttons */
+        .tab-btn {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .tab-btn:hover {
+            transform: translateY(-4px) scale(1.05);
+        }
+
+        .tab-btn:active {
+            transform: translateY(0) scale(0.97);
+        }
+
+        .tab-btn.active {
+            box-shadow: 0 12px 26px -6px rgba(255, 133, 162, 0.42);
+            transform: translateY(-3px) scale(1.06);
+        }
+
+        /* Tab Content Fade + Slide */
+        .tab-panel {
+            display: none;
+            animation: slideFadeIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        .tab-panel.active {
+            display: block;
+        }
+
+        @keyframes slideFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(16px) scale(0.98);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* Cute Cat Animations */
+        .cat-blink {
+            animation: catBlink 4s infinite;
+            transform-origin: center;
+        }
+
+        @keyframes catBlink {
+            0%, 46%, 50%, 96%, 100% { transform: scaleY(1); }
+            48%, 98% { transform: scaleY(0.1); }
+        }
+
+        .cat-wave {
+            animation: catWave 2.2s ease-in-out infinite;
+            transform-origin: 70px 68px;
+        }
+
+        @keyframes catWave {
+            0%, 100% { transform: rotate(0deg); }
+            50% { transform: rotate(-22deg); }
+        }
+
+        .cat-bounce {
+            animation: catBounce 2.6s ease-in-out infinite;
+        }
+
+        @keyframes catBounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .cat-walk {
+            animation: catWalk 18s linear infinite;
+        }
+
+        @keyframes catWalk {
+            0% { transform: translateX(-80px) scaleX(1); }
+            48% { transform: translateX(calc(100vw + 20px)) scaleX(1); }
+            50% { transform: translateX(calc(100vw + 20px)) scaleX(-1); }
+            98% { transform: translateX(-80px) scaleX(-1); }
+            100% { transform: translateX(-80px) scaleX(1); }
+        }
+
+        .cat-pop {
+            animation: catPop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        @keyframes catPop {
+            0% { transform: scale(1); }
+            40% { transform: scale(1.28) rotate(-8deg); }
+            70% { transform: scale(0.95) rotate(6deg); }
+            100% { transform: scale(1) rotate(0deg); }
+        }
+
+        /* Toast */
+        #cat-toast {
+            transform: translate(-50%, 0);
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+        #cat-toast.show {
+            opacity: 1;
+            transform: translate(-50%, -8px);
+        }
+
+        /* Click Burst Particle */
+        .click-particle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            font-size: 20px;
+            animation: burstOut 0.9s ease-out forwards;
+        }
+
+        @keyframes burstOut {
+            0% {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(0.6);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(1.35) rotate(var(--rot));
+            }
+        }
+    </style>
+</head>
+<body class="relative selection:bg-[#ffb7c5] selection:text-[#4a3548]">
+
+    <!-- Background Animated ECG Line (Pastel Pink) -->
+    <div class="ecg-container">
+        <svg viewBox="0 0 1200 120" class="w-full h-full" preserveAspectRatio="none">
+            <path class="ecg-path" fill="none" stroke="#ff85a2" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"
+                d="M0,60 L200,60 L220,48 L240,60 L270,60 L285,15 L305,105 L322,35 L340,60 L380,60 L400,45 L425,60 L620,60 L640,48 L660,60 L690,60 L705,15 L725,105 L742,35 L760,60 L800,60 L820,45 L845,60 L1200,60" />
+        </svg>
+    </div>
+
+    <!-- Floating Cute Icons & Hearts Background -->
+    <div id="bg-particles"></div>
+
+    <!-- Main Container -->
+    <main class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-28">
+
+        <!-- Top Highlight Badge: Doctor Dream Focal Point -->
+        <div class="flex justify-center mb-6">
+            <div class="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full bg-white/90 backdrop-blur-md shadow-md border-2 border-[#ffb7c5]/80">
+                <span class="relative flex h-3 w-3">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#ff85a2] opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-3 w-3 bg-[#ff5c8a]"></span>
+                </span>
+                <span class="text-sm sm:text-base font-bold bg-gradient-to-r from-[#ff5c8a] via-[#a78bfa] to-[#34d399] bg-clip-text text-transparent">
+                    ✨ Tâm điểm ước mơ: Tương lai trở thành Bác sĩ 🩺
+                </span>
+            </div>
+        </div>
+
+        <!-- Hero Section -->
+        <section class="glass-card rounded-3xl p-6 sm:p-10 mb-8 relative overflow-hidden">
+            <!-- Decorative pastel corner glows -->
+            <div class="absolute -top-20 -right-20 w-56 h-56 rounded-full bg-[#e0c3fc]/45 blur-3xl pointer-events-none"></div>
+            <div class="absolute -bottom-20 -left-20 w-56 h-56 rounded-full bg-[#ffb7c5]/40 blur-3xl pointer-events-none"></div>
+            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 rounded-full bg-[#fff3b0]/30 blur-3xl pointer-events-none"></div>
+
+            <!-- Cute Cat peeking at top right corner -->
+            <button onclick="interactCat(this, 'Meow~ Chúc Ngọc Quyên luôn xinh đẹp và học giỏi nha! 💖')" title="Chạm vào mèo đi!" class="hidden sm:block absolute top-2 right-5 z-20 cursor-pointer focus:outline-none hover:scale-110 transition-transform">
+                <svg width="78" height="64" viewBox="0 0 100 80" class="drop-shadow-md">
+                    <!-- Ears -->
+                    <polygon points="18,38 25,10 42,28" fill="#fff8fa" stroke="#ff85a2" stroke-width="3"/>
+                    <polygon points="24,31 27,18 36,27" fill="#ffb7c5"/>
+                    <polygon points="82,38 75,10 58,28" fill="#fff8fa" stroke="#ff85a2" stroke-width="3"/>
+                    <polygon points="76,31 73,18 64,27" fill="#ffb7c5"/>
+                    <!-- Head -->
+                    <ellipse cx="50" cy="48" rx="34" ry="26" fill="#fff8fa" stroke="#ff85a2" stroke-width="3"/>
+                    <!-- Cute Little Doctor Cap -->
+                    <rect x="38" y="12" width="24" height="14" rx="4" fill="#ffffff" stroke="#a78bfa" stroke-width="2.5"/>
+                    <path d="M50,15 v8 M46,19 h8" stroke="#ff5c8a" stroke-width="2.5" stroke-linecap="round"/>
+                    <!-- Eyes -->
+                    <g class="cat-blink">
+                        <circle cx="37" cy="46" r="4.5" fill="#4a3548"/>
+                        <circle cx="38.5" cy="44.5" r="1.5" fill="#fff"/>
+                        <circle cx="63" cy="46" r="4.5" fill="#4a3548"/>
+                        <circle cx="64.5" cy="44.5" r="1.5" fill="#fff"/>
+                    </g>
+                    <!-- Blush -->
+                    <ellipse cx="28" cy="54" rx="5.5" ry="3" fill="#ff85a2" opacity="0.55"/>
+                    <ellipse cx="72" cy="54" rx="5.5" ry="3" fill="#ff85a2" opacity="0.55"/>
+                    <!-- Nose & Mouth -->
+                    <polygon points="47,51 53,51 50,55" fill="#ff5c8a"/>
+                    <path d="M44,57 Q47,61 50,55 Q53,61 56,57" fill="none" stroke="#4a3548" stroke-width="2.2" stroke-linecap="round"/>
+                    <!-- Paws gripping edge -->
+                    <ellipse cx="32" cy="72" rx="9" ry="6" fill="#fff8fa" stroke="#ff85a2" stroke-width="2.5"/>
+                    <ellipse cx="68" cy="72" rx="9" ry="6" fill="#fff8fa" stroke="#ff85a2" stroke-width="2.5"/>
+                </svg>
+            </button>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center relative z-10">
+                <!-- Left: Glowing Cute Pastel Doctor Avatar -->
+                <div class="md:col-span-5 flex flex-col items-center justify-center relative">
+                    <div class="hero-radial-glow"></div>
+                    <div class="relative">
+                        <div class="avatar-ring-dashed"></div>
+                        <div class="avatar-ring-wrapper">
+                            <div class="w-48 h-48 sm:w-60 sm:h-60 rounded-full overflow-hidden bg-gradient-to-b from-[#ffe8f0] via-[#fff8fa] to-[#e4fbf2] flex items-center justify-center border-4 border-white shadow-inner">
+                                <!-- Cute Pastel Female Doctor Chibi SVG Illustration -->
+                                <svg viewBox="0 0 240 240" class="w-full h-full">
+                                    <defs>
+                                        <linearGradient id="bgPastel" x1="0" y1="0" x2="1" y2="1">
+                                            <stop offset="0%" stop-color="#ffe4ec"/>
+                                            <stop offset="50%" stop-color="#f3e8ff"/>
+                                            <stop offset="100%" stop-color="#d4f8e8"/>
+                                        </linearGradient>
+                                        <linearGradient id="hairGrad" x1="0" y1="0" x2="1" y2="1">
+                                            <stop offset="0%" stop-color="#5b4358"/>
+                                            <stop offset="100%" stop-color="#362435"/>
+                                        </linearGradient>
+                                        <linearGradient id="coatGrad" x1="0" y1="0" x2="0" y2="1">
+                                            <stop offset="0%" stop-color="#ffffff"/>
+                                            <stop offset="100%" stop-color="#fff5f8"/>
+                                        </linearGradient>
+                                    </defs>
+                                    <rect width="240" height="240" fill="url(#bgPastel)"/>
+                                    <!-- Sparkle stars & tiny heart -->
+                                    <path d="M40,55 L43,46 L46,55 L55,58 L46,61 L43,70 L40,61 L31,58 Z" fill="#ffd166" opacity="0.9"/>
+                                    <path d="M195,48 L197,41 L199,48 L206,50 L199,52 L197,59 L195,52 L188,50 Z" fill="#ff85a2" opacity="0.9"/>
+                                    <circle cx="188" cy="110" r="4.5" fill="#c084fc" opacity="0.55"/>
+                                    <circle cx="52" cy="118" r="4" fill="#6ee7b7" opacity="0.7"/>
+
+                                    <!-- Back Hair -->
+                                    <path d="M58,108 C58,52 182,52 182,108 L188,182 C188,195 52,195 52,182 Z" fill="url(#hairGrad)"/>
+
+                                    <!-- Body & Doctor White Coat -->
+                                    <path d="M45,240 C48,185 85,168 120,168 C155,168 192,185 195,240 Z" fill="url(#coatGrad)" stroke="#f3d1dc" stroke-width="2"/>
+                                    <!-- Inner Scrub Shirt in Cute Mint Pastel -->
+                                    <path d="M98,170 L120,218 L142,170 Z" fill="#86e3ce"/>
+                                    <!-- Coat Lapels -->
+                                    <path d="M98,170 L82,202 L106,222 L120,218 Z" fill="#ffffff" stroke="#f3d1dc" stroke-width="1.5"/>
+                                    <path d="M142,170 L158,202 L134,222 L120,218 Z" fill="#ffffff" stroke="#f3d1dc" stroke-width="1.5"/>
+                                    <!-- Cute Pink Cross Pin -->
+                                    <circle cx="152" cy="205" r="9.5" fill="#ffe4ec" stroke="#ff85a2" stroke-width="1.5"/>
+                                    <path d="M152,200 v10 M147,205 h10" stroke="#ff5c8a" stroke-width="2.8" stroke-linecap="round"/>
+
+                                    <!-- Neck -->
+                                    <rect x="108" y="148" width="24" height="28" rx="10" fill="#ffe8d6"/>
+
+                                    <!-- Stethoscope (Soft Purple Pastel) -->
+                                    <path d="M88,178 C84,215 156,215 152,178" fill="none" stroke="#8b5cf6" stroke-width="5.5" stroke-linecap="round"/>
+                                    <path d="M95,196 L95,216" stroke="#8b5cf6" stroke-width="4.5" stroke-linecap="round"/>
+                                    <circle cx="95" cy="222" r="9" fill="#f3e8ff" stroke="#7c3aed" stroke-width="2.2"/>
+                                    <circle cx="95" cy="222" r="4" fill="#ff85a2"/>
+
+                                    <!-- Head / Face -->
+                                    <ellipse cx="120" cy="112" rx="46" ry="49" fill="#ffefe2"/>
+                                    <!-- Ears -->
+                                    <circle cx="74" cy="116" r="8" fill="#ffe4cf"/>
+                                    <circle cx="166" cy="116" r="8" fill="#ffe4cf"/>
+
+                                    <!-- Soft Hair Bangs -->
+                                    <path d="M72,102 C75,58 165,58 168,102 C158,82 142,76 125,88 C114,74 96,76 72,102 Z" fill="url(#hairGrad)"/>
+                                    <!-- Cute Pink Hairpin -->
+                                    <rect x="82" y="76" width="16" height="6.5" rx="3.2" transform="rotate(-18 82 76)" fill="#ff85a2"/>
+                                    <circle cx="98" cy="74" r="3" fill="#fff3b0"/>
+
+                                    <!-- Eyes -->
+                                    <ellipse cx="102" cy="114" rx="6.8" ry="7.8" fill="#3d283b"/>
+                                    <circle cx="104" cy="111" r="2.6" fill="#ffffff"/>
+                                    <circle cx="99.5" cy="117" r="1.3" fill="#ffffff"/>
+
+                                    <ellipse cx="138" cy="114" rx="6.8" ry="7.8" fill="#3d283b"/>
+                                    <circle cx="140" cy="111" r="2.6" fill="#ffffff"/>
+                                    <circle cx="135.5" cy="117" r="1.3" fill="#ffffff"/>
+
+                                    <!-- Eyebrows -->
+                                    <path d="M94,102 Q102,97 110,101" fill="none" stroke="#5b4358" stroke-width="2.5" stroke-linecap="round"/>
+                                    <path d="M130,101 Q138,97 146,102" fill="none" stroke="#5b4358" stroke-width="2.5" stroke-linecap="round"/>
+
+                                    <!-- Blush -->
+                                    <ellipse cx="89" cy="126" rx="8.5" ry="4.8" fill="#ff85a2" opacity="0.5"/>
+                                    <ellipse cx="151" cy="126" rx="8.5" ry="4.8" fill="#ff85a2" opacity="0.5"/>
+
+                                    <!-- Warm Smile -->
+                                    <path d="M111,131 Q120,141 129,131" fill="none" stroke="#ff5c8a" stroke-width="2.8" stroke-linecap="round"/>
+                                </svg>
+                            </div>
+                        </div>
+                        <!-- Floating Badge on Avatar -->
+                        <div class="absolute -bottom-2 right-1 bg-gradient-to-r from-[#ff85a2] to-[#c084fc] text-white text-xs font-bold px-3.5 py-1.5 rounded-full shadow-lg border-2 border-white flex items-center gap-1">
+                            <span>🩺</span> <span>Bác sĩ tương lai</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Summary Name & Dream Typing Headline -->
+                <div class="md:col-span-7 text-center md:text-left">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#fff3b0]/80 border border-[#fde047] text-[#854d0e] text-xs font-bold mb-3 shadow-sm">
+                        <span>♌ Cung Sư Tử</span>
+                        <span>•</span>
+                        <span>25/07/2009</span>
+                    </div>
+                    <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#4a3548] tracking-tight mb-2">
+                        Nguyễn Thị <span class="bg-gradient-to-r from-[#ff5c8a] via-[#a855f7] to-[#2dd4bf] bg-clip-text text-transparent">Ngọc Quyên</span>
+                    </h1>
+
+                    <p class="text-lg sm:text-xl font-bold text-[#ff5c8a] mb-5 min-h-[30px]">
+                        <span id="typing-text" class="typing-cursor"></span>
+                    </p>
+
+                    <!-- Quick Info Chips (Cute Pastel) -->
+                    <div class="flex flex-wrap justify-center md:justify-start gap-2.5 mb-7">
+                        <span class="px-3.5 py-1.5 rounded-2xl bg-[#ffe8f0]/90 border border-[#ffb7c5] shadow-sm text-sm font-semibold text-[#831843]">
+                            📍 Xã Cô Tô, An Giang
+                        </span>
+                        <span class="px-3.5 py-1.5 rounded-2xl bg-[#f3e8ff]/90 border border-[#e0c3fc] shadow-sm text-sm font-semibold text-[#581c87]">
+                            🏫 THCS & THPT Cô Tô
+                        </span>
+                        <span class="px-3.5 py-1.5 rounded-2xl bg-[#d4f8e8]/90 border border-[#a7f3d0] shadow-sm text-sm font-semibold text-[#065f46]">
+                            🏃‍♀️ Thể thao & 📚 Đọc sách
+                        </span>
+                    </div>
+
+                    <!-- 3 Interactive Cute Pastel Buttons -->
+                    <div class="flex flex-wrap justify-center md:justify-start gap-3 sm:gap-4">
+                        <button onclick="switchTab('bio', this)" data-tab="bio"
+                            class="tab-btn px-6 py-3 rounded-full font-bold text-[#6b2139] shadow-md bg-gradient-to-r from-[#ffb7c5] via-[#ffc8d2] to-[#ff9bb3] border-2 border-white flex items-center gap-2 cursor-pointer">
+                            <span>👤</span>
+                            <span>Tiểu sử</span>
+                        </button>
+                        <button onclick="switchTab('hobby', this)" data-tab="hobby"
+                            class="tab-btn px-6 py-3 rounded-full font-bold text-[#4c1d95] shadow-md bg-gradient-to-r from-[#e0c3fc] via-[#ebd5ff] to-[#d0b3ff] border-2 border-white flex items-center gap-2 cursor-pointer">
+                            <span>💖</span>
+                            <span>Sở thích</span>
+                        </button>
+                        <button onclick="switchTab('dream', this)" data-tab="dream"
+                            class="tab-btn active px-6 py-3 rounded-full font-bold text-[#065f46] shadow-md bg-gradient-to-r from-[#fff3b0] via-[#e9f8cb] to-[#d4f8e8] border-2 border-white flex items-center gap-2 cursor-pointer ring-4 ring-[#d4f8e8]">
+                            <span>🩺</span>
+                            <span>Ước mơ</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dynamic Interactive Tabs Area -->
+        <section class="mb-8 min-h-[260px]">
+            <!-- TAB 1: ƯỚC MƠ (Default Active) -->
+            <div id="tab-dream" class="tab-panel active glass-card rounded-3xl p-6 sm:p-8 border-t-4 border-[#99e6c7] relative overflow-hidden">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+                    <div>
+                        <span class="inline-block px-3.5 py-1 rounded-full bg-[#fff3b0] text-[#854d0e] text-xs font-bold mb-2 border border-[#fde047]/60">
+                            ✨ TÂM ĐIỂM CỦA MÌNH
+                        </span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-[#4a3548]">
+                            Ước mơ trở thành <span class="text-[#ff5c8a]">Bác sĩ</span> khoác áo Blouse trắng
+                        </h2>
+                    </div>
+                    <!-- Waving Cute Doctor Cat inside Dream card -->
+                    <button onclick="interactCat(this, 'Bác sĩ Quyên cố lên nha! 🩺✨')" class="self-start sm:self-center cursor-pointer focus:outline-none">
+                        <svg width="70" height="70" viewBox="0 0 100 100" class="cat-bounce drop-shadow-sm">
+                            <!-- Ears -->
+                            <polygon points="22,42 28,15 44,32" fill="#fff8fa" stroke="#a78bfa" stroke-width="3"/>
+                            <polygon points="78,42 72,15 56,32" fill="#fff8fa" stroke="#a78bfa" stroke-width="3"/>
+                            <!-- Little Doctor Cap -->
+                            <rect x="38" y="14" width="24" height="14" rx="4" fill="#d4f8e8" stroke="#10b981" stroke-width="2.2"/>
+                            <path d="M50,17 v8 M46,21 h8" stroke="#ff5c8a" stroke-width="2.5" stroke-linecap="round"/>
+                            <!-- Head -->
+                            <circle cx="50" cy="54" r="28" fill="#fff8fa" stroke="#a78bfa" stroke-width="3"/>
+                            <g class="cat-blink">
+                                <circle cx="40" cy="50" r="3.8" fill="#4a3548"/>
+                                <circle cx="60" cy="50" r="3.8" fill="#4a3548"/>
+                            </g>
+                            <ellipse cx="32" cy="58" rx="4.5" ry="2.5" fill="#ffb7c5" opacity="0.8"/>
+                            <ellipse cx="68" cy="58" rx="4.5" ry="2.5" fill="#ffb7c5" opacity="0.8"/>
+                            <path d="M45,58 Q50,64 55,58" fill="none" stroke="#4a3548" stroke-width="2.3" stroke-linecap="round"/>
+                            <!-- Waving Paw -->
+                            <g class="cat-wave">
+                                <ellipse cx="76" cy="70" rx="8" ry="12" fill="#fff8fa" stroke="#a78bfa" stroke-width="2.5"/>
+                                <circle cx="76" cy="64" r="3" fill="#ffb7c5"/>
+                            </g>
+                        </svg>
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-2">
+                    <div class="p-4 rounded-2xl bg-gradient-to-br from-[#d4f8e8]/90 to-[#eafff5] border border-[#b2f0d5]">
+                        <div class="text-2xl mb-2">🎯</div>
+                        <h3 class="font-bold text-[#065f46] mb-1">Mục tiêu lớn</h3>
+                        <p class="text-sm text-[#4a3548]/85 leading-relaxed">
+                            Học thật tốt các môn khoa học tự nhiên, rèn luyện đức tính cẩn thận và kiên trì để chạm tay vào cánh cổng trường Y.
+                        </p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-gradient-to-br from-[#ffe8f0]/90 to-[#fff5f8] border border-[#ffb7c5]/70">
+                        <div class="text-2xl mb-2">❤️‍🩹</div>
+                        <h3 class="font-bold text-[#9d174d] mb-1">Sứ mệnh trái tim</h3>
+                        <p class="text-sm text-[#4a3548]/85 leading-relaxed">
+                            Chữa lành nỗi đau, mang lại sức khỏe, nụ cười và niềm hy vọng ấm áp cho gia đình và cộng đồng.
+                        </p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-gradient-to-br from-[#fff3b0]/80 to-[#fffbe0] border border-[#fde68a]">
+                        <div class="text-2xl mb-2">🌟</div>
+                        <h3 class="font-bold text-[#854d0e] mb-1">Châm ngôn sống</h3>
+                        <p class="text-sm text-[#4a3548]/85 italic leading-relaxed">
+                            “Lương y như từ mẫu – Mỗi nỗ lực hôm nay là một bước gần hơn đến chiếc áo blouse trắng ngày mai.”
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 2: TIỂU SỬ (Pink Peach Theme) -->
+            <div id="tab-bio" class="tab-panel glass-card rounded-3xl p-6 sm:p-8 border-t-4 border-[#ff85a2]">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-11 h-11 rounded-2xl bg-[#ffe8f0] text-[#ff5c8a] flex items-center justify-center text-2xl shadow-sm border border-[#ffb7c5]/60">👤</div>
+                    <div>
+                        <h2 class="text-2xl font-extrabold text-[#4a3548]">Tóm tắt tiểu sử</h2>
+                        <p class="text-sm text-[#8a6d87] font-medium">Thông tin cơ bản về Nguyễn Thị Ngọc Quyên</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <div class="p-4 rounded-2xl bg-white/95 border border-[#ffe0e9] shadow-sm hover:shadow-md transition-shadow">
+                        <p class="text-xs font-bold text-[#ff5c8a] uppercase tracking-wider mb-1">Họ và tên</p>
+                        <p class="text-base font-bold text-[#4a3548]">Nguyễn Thị Ngọc Quyên</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-white/95 border border-[#ffe0e9] shadow-sm hover:shadow-md transition-shadow">
+                        <p class="text-xs font-bold text-[#ff5c8a] uppercase tracking-wider mb-1">Ngày sinh</p>
+                        <p class="text-base font-bold text-[#4a3548]">25 / 07 / 2009</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-white/95 border border-[#ffe0e9] shadow-sm hover:shadow-md transition-shadow">
+                        <p class="text-xs font-bold text-[#ff5c8a] uppercase tracking-wider mb-1">Cung hoàng đạo</p>
+                        <p class="text-base font-bold text-[#4a3548]">♌ Cung Sư Tử (Leo)</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-white/95 border border-[#ffe0e9] shadow-sm hover:shadow-md transition-shadow">
+                        <p class="text-xs font-bold text-[#ff5c8a] uppercase tracking-wider mb-1">Quê quán</p>
+                        <p class="text-base font-bold text-[#4a3548]">Xã Cô Tô, tỉnh An Giang</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-white/95 border border-[#ffe0e9] shadow-sm hover:shadow-md transition-shadow">
+                        <p class="text-xs font-bold text-[#ff5c8a] uppercase tracking-wider mb-1">Trường học</p>
+                        <p class="text-base font-bold text-[#4a3548]">Trường THCS & THPT Cô Tô</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-gradient-to-br from-[#d4f8e8]/90 to-[#fff3b0]/70 border border-[#b2f0d5] shadow-sm">
+                        <p class="text-xs font-bold text-[#065f46] uppercase tracking-wider mb-1">Gia đình tự hào</p>
+                        <p class="text-sm font-bold text-[#4a3548]">Bố và mẹ đều đi tàu 🚢<br>Kiên cường &amp; đầy yêu thương 💕</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 3: SỞ THÍCH (Pastel Purple Theme) -->
+            <div id="tab-hobby" class="tab-panel glass-card rounded-3xl p-6 sm:p-8 border-t-4 border-[#e0c3fc]">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-11 h-11 rounded-2xl bg-[#f3e8ff] text-[#9333ea] flex items-center justify-center text-2xl shadow-sm border border-[#e0c3fc]">💖</div>
+                    <div>
+                        <h2 class="text-2xl font-extrabold text-[#4a3548]">Sở thích & Đam mê</h2>
+                        <p class="text-sm text-[#8a6d87] font-medium">Những điều mang lại niềm vui mỗi ngày</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="group p-6 rounded-2xl bg-gradient-to-br from-[#ffe8f0] to-[#fff3b0]/70 border border-[#ffb7c5]/60 hover:shadow-lg transition-all">
+                        <div class="w-14 h-14 rounded-2xl bg-white shadow-sm flex items-center justify-center text-3xl mb-4 group-hover:scale-110 transition-transform">
+                            🏃‍♀️
+                        </div>
+                        <h3 class="text-xl font-extrabold text-[#be185d] mb-2">Thể thao năng động</h3>
+                        <p class="text-[#4a3548]/85 leading-relaxed text-sm sm:text-base">
+                            Vận động giúp mình luôn tràn đầy năng lượng tích cực, rèn luyện sức khỏe dẻo dai và tinh thần bền bỉ – những yếu tố vô cùng quan trọng cho một bác sĩ tương lai!
+                        </p>
+                    </div>
+                    <div class="group p-6 rounded-2xl bg-gradient-to-br from-[#f3e8ff] to-[#d4f8e8]/70 border border-[#e0c3fc] hover:shadow-lg transition-all">
+                        <div class="w-14 h-14 rounded-2xl bg-white shadow-sm flex items-center justify-center text-3xl mb-4 group-hover:scale-110 transition-transform">
+                            📚
+                        </div>
+                        <h3 class="text-xl font-extrabold text-[#6d28d9] mb-2">Đọc sách mỗi ngày</h3>
+                        <p class="text-[#4a3548]/85 leading-relaxed text-sm sm:text-base">
+                            Mỗi trang sách mở ra một chân trời tri thức mới. Mình thích tìm hiểu về khoa học, sức khỏe, kỹ năng sống và những câu chuyện truyền cảm hứng sâu sắc.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Self Introduction Section -->
+        <section class="glass-card rounded-3xl p-6 sm:p-10 relative overflow-hidden">
+            <div class="flex items-center justify-between flex-wrap gap-3 mb-6 pb-4 border-b border-[#ffd6e0]">
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-[#4a3548] flex items-center gap-3">
+                    <span class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#ff85a2] to-[#c084fc] text-white flex items-center justify-center text-xl shadow-md">💌</span>
+                    Giới thiệu bản thân
+                </h2>
+                <span class="text-xs font-bold px-3.5 py-1 rounded-full bg-[#ffe8f0] text-[#ff5c8a] border border-[#ffb7c5]">
+                    An Giang • Cô Tô • Sư Tử ♌
+                </span>
+            </div>
+
+            <div class="space-y-4 text-[#4a3548]/90 text-base sm:text-lg leading-relaxed font-medium">
+                <p>
+                    Chào mọi người! Mình là <strong class="text-[#db2777]">Nguyễn Thị Ngọc Quyên</strong>, sinh ngày <strong class="text-[#7c3aed]">25/07/2009</strong>, lớn lên tại vùng đất hiền hòa <strong>Xã Cô Tô, tỉnh An Giang</strong>. Hiện tại, mình đang là học sinh tại <strong>trường THCS và THPT Cô Tô</strong>. Là một cô gái thuộc <strong>cung Sư Tử ♌</strong>, mình luôn mang trong mình nguồn năng lượng tích cực, sự nhiệt huyết và tinh thần không ngại thử thách.
+                </p>
+                <p>
+                    Ngoài giờ học trên lớp, niềm đam mê lớn nhất của mình là <strong>chơi thể thao</strong> để rèn luyện sức khỏe và <strong>đọc sách</strong> để mở rộng vốn tri thức mỗi ngày. Mỗi trang sách và mỗi trận đấu đều giúp mình thêm kiên trì, bản lĩnh hơn.
+                </p>
+                <div class="p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-[#fff3b0]/75 via-[#ffe8f0]/75 to-[#d4f8e8]/80 border-l-4 border-[#ff85a2] shadow-sm my-4">
+                    <p class="text-[#4a3548]">
+                        🚢 Mình luôn vô cùng tự hào và biết ơn gia đình nhỏ của mình. <strong>Bố và mẹ mình đều đi tàu</strong> – công việc gắn liền với những chuyến đi dài đầy vất vả, sóng gió nhưng cũng tràn ngập sự kiên cường và tận tụy. Mỗi chuyến tàu của bố mẹ đều chở theo bao tình yêu thương và niềm tin dành cho mình. Chính sự hy sinh thầm lặng và ý chí bền bỉ ấy là nguồn động lực to lớn nhất, nhắc nhở mình phải luôn chăm chỉ học tập, rèn luyện thật tốt để sớm trở thành một bác sĩ giỏi – có thể tự tay chăm sóc sức khỏe cho bố mẹ và giúp đỡ thật nhiều người.
+                    </p>
+                </div>
+                <p>
+                    Từ sâu thẳm trái tim, ước mơ lớn nhất của mình là <strong class="text-[#ff5c8a]">trở thành một bác sĩ khoác trên mình chiếc áo blouse trắng</strong>, mang lại sức khỏe, nụ cười và niềm hy vọng cho mọi người. Mình đang nỗ lực học tập từng ngày để biến ước mơ ấy thành hiện thực!
+                </p>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="text-center mt-10 text-sm text-[#8a6d87] font-semibold">
+            <p>Được tạo với thật nhiều yêu thương 💖 dành cho <strong>Nguyễn Thị Ngọc Quyên</strong> • Chạm vào bất cứ đâu để thả tim & ngôi sao ✨</p>
+        </footer>
+    </main>
+
+    <!-- Toast Message for Cat Interaction -->
+    <div id="cat-toast" class="fixed bottom-20 left-1/2 z-50 px-5 py-2.5 rounded-full bg-[#4a3548]/92 text-white text-sm font-bold shadow-xl opacity-0 pointer-events-none backdrop-blur-md">
+        Meow! 💖
+    </div>
+
+    <!-- Cute Walking Cat along the bottom of screen -->
+    <div class="fixed bottom-1 left-0 w-full pointer-events-none z-40 overflow-hidden h-14">
+        <button onclick="interactCat(this, 'Meow~ Cố lên bác sĩ tương lai nhé! 🐾💕')" class="cat-walk pointer-events-auto cursor-pointer focus:outline-none">
+            <svg width="64" height="52" viewBox="0 0 100 80" class="drop-shadow-md">
+                <!-- Tail -->
+                <path d="M22,52 Q8,38 14,22" fill="none" stroke="#c084fc" stroke-width="6" stroke-linecap="round"/>
+                <!-- Body -->
+                <ellipse cx="46" cy="52" rx="24" ry="15" fill="#fff8fa" stroke="#c084fc" stroke-width="2.5"/>
+                <!-- Head -->
+                <circle cx="72" cy="40" r="16" fill="#fff8fa" stroke="#c084fc" stroke-width="2.5"/>
+                <!-- Ears -->
+                <polygon points="62,28 65,14 73,25" fill="#fff8fa" stroke="#c084fc" stroke-width="2.5"/>
+                <polygon points="75,26 82,14 86,29" fill="#fff8fa" stroke="#c084fc" stroke-width="2.5"/>
+                <!-- Eye & Blush -->
+                <circle cx="77" cy="39" r="2.6" fill="#4a3548"/>
+                <circle cx="72" cy="44" r="3" fill="#ff85a2" opacity="0.7"/>
+                <!-- Tiny Pink Scarf -->
+                <path d="M58,48 Q70,56 76,48" fill="none" stroke="#ff85a2" stroke-width="4" stroke-linecap="round"/>
+                <!-- Legs -->
+                <rect x="30" y="62" width="7" height="12" rx="3.5" fill="#fff8fa" stroke="#c084fc" stroke-width="2"/>
+                <rect x="52" y="62" width="7" height="12" rx="3.5" fill="#fff8fa" stroke="#c084fc" stroke-width="2"/>
+            </svg>
+        </button>
+    </div>
+
+    <script>
+        // 1. Typing Effect for Dream Headline
+        const phrases = [
+            "Ước mơ: Trở thành Bác sĩ 🩺",
+            "Khoác áo Blouse trắng, cứu giúp mọi người ✨",
+            "Học sinh trường THCS & THPT Cô Tô 🏫",
+            "Cô gái Sư Tử nhiệt huyết & yêu thể thao ♌"
+        ];
+        let phraseIdx = 0;
+        let charIdx = 0;
+        let isDeleting = false;
+        const typingEl = document.getElementById('typing-text');
+
+        function typeLoop() {
+            const current = phrases[phraseIdx];
+            if (isDeleting) {
+                typingEl.textContent = current.substring(0, charIdx - 1);
+                charIdx--;
+            } else {
+                typingEl.textContent = current.substring(0, charIdx + 1);
+                charIdx++;
+            }
+
+            let speed = isDeleting ? 35 : 65;
+
+            if (!isDeleting && charIdx === current.length) {
+                speed = 2200;
+                isDeleting = true;
+            } else if (isDeleting && charIdx === 0) {
+                isDeleting = false;
+                phraseIdx = (phraseIdx + 1) % phrases.length;
+                speed = 400;
+            }
+            setTimeout(typeLoop, speed);
+        }
+
+        // 2. Switch Tabs Smoothly with Cute Pastel Ring Highlight
+        function switchTab(tabName, btnEl) {
+            document.querySelectorAll('.tab-panel').forEach(panel => {
+                panel.classList.remove('active');
+            });
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active', 'ring-4', 'ring-[#ffb7c5]', 'ring-[#e0c3fc]', 'ring-[#d4f8e8]');
+            });
+
+            const targetPanel = document.getElementById('tab-' + tabName);
+            if (targetPanel) {
+                targetPanel.classList.add('active');
+            }
+            if (btnEl) {
+                btnEl.classList.add('active', 'ring-4');
+                if (tabName === 'bio') btnEl.classList.add('ring-[#ffb7c5]');
+                if (tabName === 'hobby') btnEl.classList.add('ring-[#e0c3fc]');
+                if (tabName === 'dream') btnEl.classList.add('ring-[#d4f8e8]');
+            }
+        }
+
+        // 3. Cute Cat Interaction with reused Tone.js synth & class-based toast
+        let catSynth = null;
+        let toastTimer;
+        function playCatChime() {
+            try {
+                if (!window.Tone) return;
+                if (!catSynth) {
+                    catSynth = new Tone.Synth({
+                        oscillator: { type: 'sine' },
+                        envelope: { attack: 0.02, decay: 0.15, sustain: 0.05, release: 0.25 }
+                    }).toDestination();
+                }
+                if (Tone.context.state !== 'running') {
+                    Tone.start().catch(() => {});
+                }
+                catSynth.triggerAttackRelease('E6', '16n');
+                setTimeout(() => catSynth.triggerAttackRelease('A6', '16n'), 90);
+            } catch (e) {}
+        }
+
+        function interactCat(el, message) {
+            el.classList.remove('cat-pop');
+            void el.offsetWidth; // trigger reflow
+            el.classList.add('cat-pop');
+
+            playCatChime();
+
+            const toast = document.getElementById('cat-toast');
+            toast.textContent = message;
+            toast.classList.add('show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.remove('show');
+            }, 2200);
+        }
+
+        // 4. Create Floating Background Cute Icons
+        function createFloatingBg() {
+            const container = document.getElementById('bg-particles');
+            const icons = ['💖', '🌸', '✨', '🐾', '🩺', '🎀', '⭐', '💊'];
+            for (let i = 0; i < 18; i++) {
+                const span = document.createElement('span');
+                span.className = 'floating-bg-item select-none';
+                span.textContent = icons[i % icons.length];
+                span.style.left = Math.random() * 96 + 'vw';
+                span.style.top = Math.random() * 92 + 'vh';
+                span.style.fontSize = (16 + Math.random() * 18) + 'px';
+                span.style.setProperty('--duration', (5 + Math.random() * 7) + 's');
+                span.style.setProperty('--delay', (Math.random() * 4) + 's');
+                container.appendChild(span);
+            }
+        }
+
+        // 5. Click Burst Particle Effect
+        document.addEventListener('click', function (e) {
+            const symbols = ['💖', '🌸', '✨', '🎀', '🐾', '⭐'];
+            for (let i = 0; i < 6; i++) {
+                const p = document.createElement('span');
+                p.className = 'click-particle';
+                p.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+                p.style.left = e.clientX + 'px';
+                p.style.top = e.clientY + 'px';
+
+                const angle = Math.random() * Math.PI * 2;
+                const dist = 35 + Math.random() * 55;
+                p.style.setProperty('--tx', Math.cos(angle) * dist + 'px');
+                p.style.setProperty('--ty', (Math.sin(angle) * dist - 20) + 'px');
+                p.style.setProperty('--rot', (Math.random() * 90 - 45) + 'deg');
+
+                document.body.appendChild(p);
+                setTimeout(() => p.remove(), 900);
+            }
+        });
+
+        window.onload = function () {
+            createFloatingBg();
+            typeLoop();
+        };
+    </script>
+</body>
+</html>
